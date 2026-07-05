@@ -1,0 +1,597 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg-dark: #030712;
+    --bg-card: rgba(15, 23, 42, 0.75);
+    --bg-input: rgba(6, 10, 26, 0.85);
+    --accent-cyan: #00f2fe;
+    --accent-magenta: #ff007f;
+    --accent-purple: #7b2cbf;
+    --border-glow: rgba(0, 242, 254, 0.4);
+    --border-color: rgba(36, 50, 79, 0.8);
+    --text-primary: #e2e8f0;
+    --text-secondary: #00f2fe; /* cyan for labels */
+    --text-muted: #64748b;
+    --success: #39ff14; /* neon green */
+    --warning: #fff01f; /* neon yellow */
+    --danger: #ff073a;  /* neon red */
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'Share Tech Mono', 'Fira Code', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Custom Cyberpunk Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #030712;
+    border-left: 1px solid rgba(0, 242, 254, 0.1);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent-cyan);
+    border-radius: 3px;
+    box-shadow: 0 0 10px var(--accent-cyan);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-magenta);
+    box-shadow: 0 0 15px var(--accent-magenta);
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 50%, rgba(123, 44, 191, 0.08), transparent 70%);
+}
+
+/* Sci-fi Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background-color: rgba(6, 10, 26, 0.85);
+    border-bottom: 2px solid var(--accent-cyan);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    color: var(--accent-cyan);
+    filter: drop-shadow(0 0 12px var(--accent-cyan));
+    animation: pulse-glow 2.5s infinite alternate;
+}
+
+.brand-text h1 {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #fff;
+    text-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.brand-text span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.settings {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.control-group label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 5px rgba(0, 242, 254, 0.5);
+}
+
+.control-group select {
+    background-color: #030712;
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    outline: none;
+    cursor: pointer;
+    box-shadow: inset 0 0 5px rgba(0, 242, 254, 0.2);
+    transition: all 0.3s;
+}
+
+.control-group select:hover {
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+/* Dashboard Layout */
+.app-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+    padding: 2rem;
+    flex: 1;
+    overflow: hidden;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1.25rem;
+    background-color: rgba(3, 7, 18, 0.9);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h2, .card-header h3 {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-shadow: 0 0 5px rgba(0, 242, 254, 0.3);
+}
+
+.card-body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Editors */
+textarea {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-input);
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    padding: 1.25rem;
+    border: none;
+    outline: none;
+    resize: none;
+    line-height: 1.6;
+    overflow-y: auto; /* Enable Vertical Scrollbar explicitly */
+}
+
+pre {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1.25rem;
+    overflow: auto; /* Enable Scrollbars */
+    background-color: var(--bg-input);
+}
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #38bdf8;
+    line-height: 1.6;
+    display: block;
+    white-space: pre-wrap;
+}
+
+/* Neon Cyber Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background-color: transparent;
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    box-shadow: 0 0 8px rgba(0, 242, 254, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-cyan);
+    color: #030712;
+    box-shadow: 0 0 15px var(--accent-cyan);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-magenta);
+    color: var(--accent-magenta);
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.35rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    color: var(--danger);
+    background-color: rgba(255, 7, 58, 0.15);
+}
+
+/* Tabs */
+.tabs-container {
+    height: 100%;
+}
+
+.tabs-header {
+    display: flex;
+    background-color: rgba(3, 7, 18, 0.9);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    color: var(--accent-cyan);
+    border-bottom-color: var(--accent-cyan);
+    background-color: rgba(0, 242, 254, 0.03);
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+}
+
+.tab-content {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    height: calc(100% - 44px);
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+/* Analysis Report Tab */
+.analysis-results {
+    padding: 1.5rem;
+    overflow-y: auto; /* Vertical Scrollbar for Report */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background-color: var(--bg-input);
+}
+
+.report-group h3 {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.red-text { color: var(--danger); text-shadow: 0 0 5px rgba(255, 7, 58, 0.4); }
+.yellow-text { color: var(--warning); text-shadow: 0 0 5px rgba(255, 240, 31, 0.4); }
+
+.table-container {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+th {
+    background-color: rgba(3, 7, 18, 0.95);
+    color: var(--accent-cyan);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background-color: rgba(19, 26, 44, 0.4);
+    vertical-align: top;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem;
+    font-style: italic;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-danger {
+    background-color: rgba(255, 7, 58, 0.1);
+    color: var(--danger);
+    border: 1px solid rgba(255, 7, 58, 0.3);
+}
+
+.badge-warning {
+    background-color: rgba(255, 240, 31, 0.1);
+    color: var(--warning);
+    border: 1px solid rgba(255, 240, 31, 0.3);
+}
+
+.badge-info {
+    background-color: rgba(0, 242, 254, 0.1);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+}
+
+/* Spinner Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(3, 7, 18, 0.9);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    padding: 3rem;
+    border-radius: 8px;
+    border: 1px solid var(--accent-cyan);
+    text-align: center;
+    max-width: 420px;
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(0, 242, 254, 0.1);
+    border-top: 3px solid var(--accent-cyan);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    filter: drop-shadow(0 0 10px var(--accent-cyan));
+}
+
+.modal-content p {
+    font-family: var(--font-mono);
+    color: #fff;
+    letter-spacing: 0.05em;
+}
+
+.subtext {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+    0% {
+        filter: drop-shadow(0 0 8px var(--accent-cyan));
+    }
+    100% {
+        filter: drop-shadow(0 0 20px var(--accent-cyan)) drop-shadow(0 0 30px var(--accent-magenta));
+    }
+}
+
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   SCROLLBAR FIX — v3
+   Source Code | Fixed Code | Analysis Report
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* Override .tab-content.active so it becomes a proper flex column */
+.tab-content.active {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Left panel: make editor-section a flex column so card-body can fill */
+.editor-section {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Both panels: card-body fills remaining space and clips content */
+.editor-section .card-body,
+.tab-content.active .card-body {
+    flex: 1;
+    min-height: 0;      /* critical – lets flex child shrink below content size */
+    overflow: hidden;
+}
+
+/* 1. SOURCE CODE — textarea scrolls vertically */
+textarea#code-input {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: scroll;   /* "scroll" forces the track to always render */
+    overflow-x: auto;
+    resize: none;
+}
+
+/* 2. FIXED CODE — pre scrolls vertically */
+.tab-content.active .card-body pre {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: scroll;   /* "scroll" forces the track to always render */
+    overflow-x: auto;
+}
+
+/* 3. ANALYSIS REPORT — the result list scrolls vertically */
+.analysis-results {
+    flex: 1;
+    min-height: 0;
+    overflow-y: scroll;   /* "scroll" forces the track to always render */
+    overflow-x: hidden;
+    /* keep existing padding/gap/background from earlier rule */
+}
+
+/* ── Neon scrollbars on all three areas ─────────────────────────────── */
+textarea#code-input::-webkit-scrollbar,
+.tab-content.active .card-body pre::-webkit-scrollbar,
+.analysis-results::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+textarea#code-input::-webkit-scrollbar-track,
+.tab-content.active .card-body pre::-webkit-scrollbar-track,
+.analysis-results::-webkit-scrollbar-track {
+    background: #030712;
+    border-left: 1px solid rgba(0, 242, 254, 0.12);
+}
+
+textarea#code-input::-webkit-scrollbar-thumb,
+.tab-content.active .card-body pre::-webkit-scrollbar-thumb,
+.analysis-results::-webkit-scrollbar-thumb {
+    background: var(--accent-cyan);
+    border-radius: 3px;
+    box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+textarea#code-input::-webkit-scrollbar-thumb:hover,
+.tab-content.active .card-body pre::-webkit-scrollbar-thumb:hover,
+.analysis-results::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-magenta);
+    box-shadow: 0 0 14px var(--accent-magenta);
+}

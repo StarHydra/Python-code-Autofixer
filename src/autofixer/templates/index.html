@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autofixer - Veteran Python Code Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                <div class="brand-text">
+                    <h1>Autofixer</h1>
+                    <span>Veteran Python Analyzer &amp; Optimizer</span>
+                </div>
+            </div>
+            <div class="settings">
+                <div class="control-group">
+                    <label for="model-select"><i class="fa-solid fa-brain"></i> Model</label>
+                    <select id="model-select">
+                        <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                        <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
+                        <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+                        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</option>
+                    </select>
+                </div>
+                <button id="run-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-play"></i> Run Analysis
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Left Panel: Input -->
+            <section class="editor-section card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-code"></i> Source Code</h2>
+                    <div class="actions">
+                        <label for="file-upload" class="btn btn-secondary btn-sm">
+                            <i class="fa-solid fa-upload"></i> Upload .py
+                        </label>
+                        <input type="file" id="file-upload" accept=".py" style="display: none;">
+                        <button id="clear-btn" class="btn btn-icon btn-sm" title="Clear Code">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <textarea id="code-input" placeholder="# Paste your Python code here, or upload a .py file..."></textarea>
+                </div>
+            </section>
+
+            <!-- Right Panel: Output & Results -->
+            <section class="results-section">
+                <div class="tabs-container card">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="fixed-code-tab">
+                            <i class="fa-solid fa-circle-check"></i> Fixed Code
+                        </button>
+                        <button class="tab-btn" data-tab="analysis-tab">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Analysis Report
+                        </button>
+                    </div>
+
+                    <!-- Fixed Code Tab -->
+                    <div class="tab-content active" id="fixed-code-tab">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-file-code"></i> Optimized &amp; Corrected Python Code</h3>
+                            <div class="actions">
+                                <button id="copy-btn" class="btn btn-secondary btn-sm">
+                                    <i class="fa-solid fa-copy"></i> Copy
+                                </button>
+                                <button id="download-btn" class="btn btn-secondary btn-sm">
+                                    <i class="fa-solid fa-download"></i> Download .py
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body scrollable">
+                            <pre><code id="code-output" class="language-python"># Fixed code will appear here after running analysis...</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Report Tab -->
+                    <div class="tab-content" id="analysis-tab">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-file-waveform"></i> Analysis &amp; Optimization Report</h3>
+                            <div class="actions">
+                                <button id="download-log-btn" class="btn btn-secondary btn-sm">
+                                    <i class="fa-solid fa-file-arrow-down"></i> Download Log
+                                </button>
+                            </div>
+                        </div>
+                        <div class="analysis-results scrollable">
+                            <!-- Bugs Section -->
+                            <div class="report-group">
+                                <h3><i class="fa-solid fa-bug-slash red-text"></i> Identified Bugs &amp; Errors</h3>
+                                <div class="table-container">
+                                    <table id="errors-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Line</th>
+                                                <th>Severity</th>
+                                                <th>Description</th>
+                                                <th>Suggested Fix</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="4" class="empty-state">No analysis run yet.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Optimizations Section -->
+                            <div class="report-group">
+                                <h3><i class="fa-solid fa-bolt yellow-text"></i> Optimization Advice</h3>
+                                <div class="table-container">
+                                    <table id="optimizations-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Recommendation</th>
+                                                <th>Veteran Rationale</th>
+                                                <th>Complexity Change</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="3" class="empty-state">No analysis run yet.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Spinner Modal -->
+    <div id="loader-modal" class="modal">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p>Analyzing Python code with veteran rules...</p>
+            <span class="subtext">Calling Gemini API and preparing optimization models</span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

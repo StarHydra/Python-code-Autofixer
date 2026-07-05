@@ -1,0 +1,20 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Python Cache & Virtual Environments
+.venv/
+venv/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local logs & test artifacts
+log
+sample_code_fixed.py
+uv.lock
+
+# System Agent configurations
+.agents/
